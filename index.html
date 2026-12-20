@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration — Anna University</title>
+  <meta name="description" content="Register with your details and affiliated Anna University college." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Decorative soft mesh gradient background -->
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Toast confirmation banner -->
+  <div
+    id="toast"
+    class="toast"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+  >
+    <span class="toast-icon" aria-hidden="true">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4.5 10.5l3.5 3.5 7.5-8" />
+      </svg>
+    </span>
+    <span class="toast-message">Registration complete! Refreshing page…</span>
+    <span class="toast-progress" aria-hidden="true"></span>
+  </div>
+
+  <main class="page-wrapper">
+    <section class="card" aria-labelledby="form-heading">
+      <header class="card-header">
+        <div class="brand-badge">
+          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 10L12 5 2 10l10 5 10-5z" />
+            <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5" />
+            <path d="M22 10v6" />
+          </svg>
+          <span>Anna University Portal</span>
+        </div>
+        <h1 id="form-heading">Create your registration</h1>
+        <p class="subtitle">
+          Enter your details below and choose your affiliated college to register.
+        </p>
+      </header>
+
+      <form id="registration-form" autocomplete="off" novalidate>
+        <!-- Full Name -->
+        <div class="form-group">
+          <label for="fullName">
+            Full Name <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <div class="input-wrapper">
+            <span class="input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M5 20a7 7 0 0 1 14 0" />
+              </svg>
+            </span>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              placeholder="Enter your full name"
+              required
+              minlength="2"
+              maxlength="100"
+              autocomplete="off"
+              aria-describedby="fullName-error"
+            />
+          </div>
+          <p class="error-message" id="fullName-error" role="alert"></p>
+        </div>
+
+        <!-- Phone Number -->
+        <div class="form-group">
+          <label for="phone">
+            Phone Number <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <div class="input-wrapper">
+            <span class="input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </span>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="Enter 10-digit mobile number"
+              pattern="[0-9]{10}"
+              inputmode="numeric"
+              maxlength="10"
+              required
+              autocomplete="off"
+              aria-describedby="phone-hint phone-error"
+            />
+          </div>
+          <p class="field-hint" id="phone-hint">10 digits only, without country code or spaces.</p>
+          <p class="error-message" id="phone-error" role="alert"></p>
+        </div>
+
+        <!-- Email Address -->
+        <div class="form-group">
+          <label for="email">
+            Email Address <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <div class="input-wrapper">
+            <span class="input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </span>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              required
+              autocomplete="off"
+              aria-describedby="email-error"
+            />
+          </div>
+          <p class="error-message" id="email-error" role="alert"></p>
+        </div>
+
+        <!-- Searchable College Dropdown -->
+        <div class="form-group">
+          <label for="collegeSearch">
+            College <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <div class="combobox" id="collegeCombobox">
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 21h18" />
+                  <path d="M5 21V7l7-4 7 4v14" />
+                  <path d="M9 21v-4h6v4" />
+                  <path d="M9 9h.01" />
+                  <path d="M15 9h.01" />
+                  <path d="M9 13h.01" />
+                  <path d="M15 13h.01" />
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="collegeSearch"
+                name="college"
+                placeholder="Search or select your college"
+                required
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="collegeListbox"
+                aria-haspopup="listbox"
+                aria-describedby="college-hint college-error"
+                autocomplete="off"
+              />
+              <button
+                type="button"
+                id="clearCollegeBtn"
+                class="icon-action clear-btn"
+                aria-label="Clear selected college"
+                hidden
+              >
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M6 6l8 8M14 6l-8 8" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                id="toggleCollegeBtn"
+                class="icon-action chevron-btn"
+                aria-label="Toggle college list"
+                tabindex="-1"
+              >
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m5 7.5 5 5 5-5" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="dropdown-panel" id="collegeDropdown" hidden>
+              <div class="dropdown-meta" id="collegeCount"></div>
+              <ul
+                id="collegeListbox"
+                class="dropdown-list"
+                role="listbox"
+                aria-label="Anna University affiliated colleges"
+              ></ul>
+            </div>
+          </div>
+          <p class="field-hint" id="college-hint">
+            Can't find your college? Select <strong>Other (Not listed)</strong> at the bottom of the list.
+          </p>
+          <p class="error-message" id="college-error" role="alert"></p>
+        </div>
+
+        <!-- Conditional Custom College Name when "Other" is selected -->
+        <div class="form-group other-college-group" id="otherCollegeGroup" hidden>
+          <label for="otherCollege">
+            Specify College Name <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <div class="input-wrapper">
+            <span class="input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
+              </svg>
+            </span>
+            <input
+              type="text"
+              id="otherCollege"
+              name="otherCollege"
+              placeholder="Enter your college name and city"
+              minlength="3"
+              maxlength="150"
+              autocomplete="off"
+              aria-describedby="otherCollege-error"
+            />
+          </div>
+          <p class="error-message" id="otherCollege-error" role="alert"></p>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <span class="btn-label">Register</span>
+          <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 10h12" />
+            <path d="m11 5 5 5-5 5" />
+          </svg>
+        </button>
+      </form>
+
+      <footer class="card-footer">
+        <p>All fields marked <span class="required-mark">*</span> are required. Client-side demo only.</p>
+      </footer>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

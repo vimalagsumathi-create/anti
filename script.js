@@ -148,26 +148,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // Track which fields the user has interacted with so errors appear cleanly
   const touched = new WeakSet();
 
-  // Ensure a completely clean form state on initial load / browser back-forward restore
-  const resetFormState = () => {
-    form.reset();
-    selectedCollege = "";
-    activeIndex = -1;
-    clearCollegeBtn.hidden = true;
-    otherCollegeGroup.hidden = true;
-    otherCollegeInput.required = false;
-    collegeSearch.setCustomValidity("");
-    closeDropdown();
-    document.querySelectorAll(".form-group.has-error").forEach((group) => {
-      group.classList.remove("has-error");
-    });
-  };
-
-  resetFormState();
-  window.addEventListener("pageshow", (event) => {
-    if (event.persisted) resetFormState();
-  });
-
   // --- Helper: Escape HTML before highlighting search terms ---
   const escapeHTML = (str) =>
     str.replace(/[&<>"']/g, (char) => {
@@ -326,7 +306,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const isSelected = college === selectedCollege;
 
       li.id = `college-option-${index}`;
-      li.role = "option";
+      li.setAttribute("role", "option");
       li.className = "dropdown-option";
       if (isOther) li.classList.add("is-other");
       if (isSelected) li.classList.add("is-selected");
@@ -545,5 +525,27 @@ document.addEventListener("DOMContentLoaded", () => {
       form.reset();
       window.location.reload();
     }, RELOAD_DELAY_MS);
+  });
+
+  // Ensure a completely clean form state on initial load / browser back-forward restore
+  const resetFormState = () => {
+    form.reset();
+    selectedCollege = "";
+    activeIndex = -1;
+    clearCollegeBtn.hidden = true;
+    otherCollegeGroup.hidden = true;
+    otherCollegeInput.required = false;
+    collegeSearch.setCustomValidity("");
+    closeDropdown();
+    collegeDropdown.hidden = true;
+    collegeSearch.setAttribute("aria-expanded", "false");
+    document.querySelectorAll(".form-group.has-error").forEach((group) => {
+      group.classList.remove("has-error");
+    });
+  };
+
+  resetFormState();
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) resetFormState();
   });
 });

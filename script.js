@@ -1,551 +1,710 @@
 /**
- * Comprehensive list of major constituent, government, and affiliated
- * colleges under Anna University, Tamil Nadu (sorted alphabetically).
+ * Matrix Studio — Artistic High-Contrast Black & White QR Code Portrait Generator
+ * Pure HTML5 Canvas + Vector SVG export (100% client-side).
  */
-const ANNA_UNIVERSITY_COLLEGES = [
-  "A.C. Government College of Engineering and Technology, Karaikudi",
-  "Aalim Muhammed Salegh College of Engineering, Chennai",
-  "Adhiyamaan College of Engineering, Hosur",
-  "Alagappa College of Technology (AC Tech), Anna University, Chennai",
-  "Alpha College of Engineering, Chennai",
-  "Anand Institute of Higher Technology, Chennai",
-  "Anna University Regional Campus, Coimbatore",
-  "Anna University Regional Campus, Madurai",
-  "Anna University Regional Campus, Tirunelveli",
-  "Anna University, BIT Campus, Tiruchirappalli",
-  "Annamalaiar College of Engineering, Tiruvannamalai",
-  "Arunai Engineering College, Tiruvannamalai",
-  "Bannari Amman Institute of Technology, Sathyamangalam",
-  "C. Abdul Hakeem College of Engineering and Technology, Melvisharam",
-  "Chennai Institute of Technology (CIT), Kundrathur",
-  "Coimbatore Institute of Engineering and Technology (CIET), Coimbatore",
-  "Coimbatore Institute of Technology (CIT), Coimbatore",
-  "College of Engineering, Guindy (CEG), Anna University, Chennai",
-  "Dhaanish Ahmed College of Engineering, Chennai",
-  "Dhanalakshmi Srinivasan Engineering College, Perambalur",
-  "Dr. Mahalingam College of Engineering and Technology, Pollachi",
-  "Dr. N.G.P. Institute of Technology, Coimbatore",
-  "Easwari Engineering College, Ramapuram, Chennai",
-  "Erode Sengunthar Engineering College, Perundurai",
-  "Francis Xavier Engineering College, Tirunelveli",
-  "Government College of Engineering, Bargur",
-  "Government College of Engineering, Dharmapuri",
-  "Government College of Engineering, Erode (IRTT)",
-  "Government College of Engineering, Salem",
-  "Government College of Engineering, Srirangam, Tiruchirappalli",
-  "Government College of Engineering, Thanjavur",
-  "Government College of Engineering, Tirunelveli",
-  "Government College of Technology (GCT), Coimbatore",
-  "Hindusthan College of Engineering and Technology, Coimbatore",
-  "Info Institute of Engineering, Coimbatore",
-  "Jansons Institute of Technology, Coimbatore",
-  "Jeppiaar Engineering College, Chennai",
-  "Jeppiaar Institute of Technology, Sriperumbudur",
-  "Jerusalem College of Engineering, Chennai",
-  "K. Ramakrishnan College of Engineering, Tiruchirappalli",
-  "K. Ramakrishnan College of Technology, Tiruchirappalli",
-  "K.L.N. College of Engineering, Pottapalayam, Madurai",
-  "K.S. Rangasamy College of Technology, Tiruchengode",
-  "Karpagam College of Engineering, Coimbatore",
-  "Karpagam Institute of Technology, Coimbatore",
-  "KCG College of Technology, Karapakkam, Chennai",
-  "Knowledge Institute of Technology, Salem",
-  "Kongu Engineering College, Perundurai, Erode",
-  "Kongunadu College of Engineering and Technology, Thottiam",
-  "KPR Institute of Engineering and Technology, Coimbatore",
-  "Kumaraguru College of Technology (KCT), Coimbatore",
-  "Loyola-ICAM College of Engineering and Technology (LICET), Chennai",
-  "M. Kumarasamy College of Engineering, Karur",
-  "Madras Institute of Technology (MIT), Chromepet, Anna University",
-  "Mahendra Engineering College, Namakkal",
-  "Mailam Engineering College, Villupuram",
-  "Meenakshi Sundararajan Engineering College, Kodambakkam, Chennai",
-  "Mepco Schlenk Engineering College, Sivakasi",
-  "Misrimal Navajee Munoth Jain Engineering College, Chennai",
-  "Mohamed Sathak A.J. College of Engineering, Chennai",
-  "Muthayammal Engineering College, Rasipuram",
-  "Nandha Engineering College, Erode",
-  "National Engineering College, Kovilpatti",
-  "Paavai Engineering College, Namakkal",
-  "Panimalar Engineering College, Poonamallee, Chennai",
-  "Park College of Engineering and Technology, Coimbatore",
-  "Prince Shri Venkateshwara Padmavathy Engineering College, Chennai",
-  "PSNA College of Engineering and Technology, Dindigul",
-  "PSG College of Technology, Coimbatore",
-  "PSG Institute of Technology and Applied Research, Neelambur",
-  "R.M.D. Engineering College, Kavaraipettai",
-  "R.M.K. College of Engineering and Technology, Puduvoyal",
-  "R.M.K. Engineering College, Kavaraipettai",
-  "Rajalakshmi Engineering College (REC), Thandalam, Chennai",
-  "Rajalakshmi Institute of Technology, Kuthambakkam, Chennai",
-  "Ramco Institute of Technology, Rajapalayam",
-  "Rathinam Technical Campus, Coimbatore",
-  "S.A. Engineering College, Thiruverkadu, Chennai",
-  "Saranathan College of Engineering, Tiruchirappalli",
-  "Saveetha Engineering College, Thandalam, Chennai",
-  "School of Architecture and Planning (SAP), Anna University, Chennai",
-  "Sengunthar Engineering College, Tiruchengode",
-  "Sethu Institute of Technology, Kariapatti, Virudhunagar",
-  "SNS College of Engineering, Coimbatore",
-  "SNS College of Technology, Coimbatore",
-  "Sona College of Technology, Salem",
-  "Sri Eshwar College of Engineering, Coimbatore",
-  "Sri Krishna College of Engineering and Technology (SKCET), Coimbatore",
-  "Sri Krishna College of Technology (SKCT), Coimbatore",
-  "Sri Ramakrishna Engineering College, Coimbatore",
-  "Sri Sairam Engineering College, West Tambaram, Chennai",
-  "Sri Sairam Institute of Technology, West Tambaram, Chennai",
-  "Sri Shakthi Institute of Engineering and Technology, Coimbatore",
-  "Sri Sivasubramaniya Nadar College of Engineering (SSN), Kalavakkam",
-  "Sri Venkateswara College of Engineering (SVCE), Sriperumbudur",
-  "St. Joseph's College of Engineering, OMR, Chennai",
-  "St. Joseph's Institute of Technology, OMR, Chennai",
-  "St. Xavier's Catholic College of Engineering, Nagercoil",
-  "Tagore Engineering College, Chennai",
-  "Thanthai Periyar Government Institute of Technology, Vellore",
-  "Thiagarajar College of Engineering (TCE), Madurai",
-  "University College of Engineering, Dindigul",
-  "University College of Engineering, Kanchipuram",
-  "University College of Engineering, Nagercoil",
-  "University College of Engineering, Villupuram",
-  "V.S.B. Engineering College, Karur",
-  "Velammal College of Engineering and Technology, Madurai",
-  "Velammal Engineering College, Surapet, Chennai",
-  "Velammal Institute of Technology, Panchetti, Chennai",
-  "Vellalar College of Engineering and Technology, Erode",
-  "Vivekanandha College of Engineering for Women, Tiruchengode"
-].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }));
 
-const OTHER_OPTION = "Other (Not listed)";
-const RELOAD_DELAY_MS = 1400;
+const DEFAULTS = {
+  style: "binary", // "binary" | "halftone" | "dots"
+  gridSize: 57,
+  contrast: 1.45,
+  threshold: 0,
+  edgeStrength: 0.65,
+  ditherAmount: 0.45,
+  showFinders: true,
+  showTiming: true,
+  autoLevels: true,
+  invertColors: false,
+};
+
+const QUIET_ZONE = 4; // Standard QR white border in modules
+const BAYER_4X4 = [
+  [0, 8, 2, 10],
+  [12, 4, 14, 6],
+  [3, 11, 1, 9],
+  [15, 7, 13, 5],
+];
+
+const MODE_LABELS = {
+  binary: "Binary QR",
+  halftone: "Square Matrix",
+  dots: "Dot Matrix",
+};
 
 document.addEventListener("DOMContentLoaded", () => {
-  const form = document.getElementById("registration-form");
-  const fullNameInput = document.getElementById("fullName");
-  const phoneInput = document.getElementById("phone");
-  const emailInput = document.getElementById("email");
+  const outputCanvas = document.getElementById("outputCanvas");
+  const ctx = outputCanvas.getContext("2d");
 
-  const combobox = document.getElementById("collegeCombobox");
-  const collegeSearch = document.getElementById("collegeSearch");
-  const collegeDropdown = document.getElementById("collegeDropdown");
-  const collegeListbox = document.getElementById("collegeListbox");
-  const collegeCount = document.getElementById("collegeCount");
-  const clearCollegeBtn = document.getElementById("clearCollegeBtn");
-  const toggleCollegeBtn = document.getElementById("toggleCollegeBtn");
+  const dropzone = document.getElementById("dropzone");
+  const photoInput = document.getElementById("photoInput");
+  const uploadBtn = document.getElementById("uploadBtn");
+  const useSampleBtn = document.getElementById("useSampleBtn");
+  const resetControlsBtn = document.getElementById("resetControlsBtn");
+  const downloadSvgBtn = document.getElementById("downloadSvgBtn");
+  const downloadPngBtn = document.getElementById("downloadPngBtn");
 
-  const otherCollegeGroup = document.getElementById("otherCollegeGroup");
-  const otherCollegeInput = document.getElementById("otherCollege");
+  const styleButtons = document.querySelectorAll(".seg-btn");
+  const gridSizeInput = document.getElementById("gridSize");
+  const contrastInput = document.getElementById("contrast");
+  const thresholdInput = document.getElementById("threshold");
+  const edgeStrengthInput = document.getElementById("edgeStrength");
+  const ditherAmountInput = document.getElementById("ditherAmount");
 
-  const submitBtn = document.getElementById("submitBtn");
-  const toast = document.getElementById("toast");
+  const showFindersInput = document.getElementById("showFinders");
+  const showTimingInput = document.getElementById("showTiming");
+  const autoLevelsInput = document.getElementById("autoLevels");
+  const invertColorsInput = document.getElementById("invertColors");
 
-  let selectedCollege = "";
-  let filteredOptions = [...ANNA_UNIVERSITY_COLLEGES];
-  let activeIndex = -1;
-  let isDropdownOpen = false;
-  let isSubmitting = false;
+  const gridSizeOut = document.getElementById("gridSizeOut");
+  const contrastOut = document.getElementById("contrastOut");
+  const thresholdOut = document.getElementById("thresholdOut");
+  const edgeStrengthOut = document.getElementById("edgeStrengthOut");
+  const ditherAmountOut = document.getElementById("ditherAmountOut");
 
-  // Track which fields the user has interacted with so errors appear cleanly
-  const touched = new WeakSet();
+  const sourceLabel = document.getElementById("sourceLabel");
+  const matrixLabel = document.getElementById("matrixLabel");
+  const moduleCountLabel = document.getElementById("moduleCountLabel");
+  const modeLabel = document.getElementById("modeLabel");
 
-  // --- Helper: Escape HTML before highlighting search terms ---
-  const escapeHTML = (str) =>
-    str.replace(/[&<>"']/g, (char) => {
-      const map = {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;",
-      };
-      return map[char];
+  const state = { ...DEFAULTS };
+  let sourceImage = null; // HTMLImageElement or HTMLCanvasElement
+  let sourceName = "Sample Portrait";
+  let currentSVG = "";
+  let rafId = null;
+
+  // --- Synthesize a clean high-contrast portrait sample for immediate preview ---
+  const createSamplePortrait = () => {
+    const size = 512;
+    const c = document.createElement("canvas");
+    c.width = size;
+    c.height = size;
+    const g = c.getContext("2d");
+
+    // Clean bright background
+    g.fillStyle = "#f7f7f7";
+    g.fillRect(0, 0, size, size);
+
+    // Subtle radial vignette around head for editorial depth
+    const bgGrad = g.createRadialGradient(256, 215, 70, 256, 240, 285);
+    bgGrad.addColorStop(0, "#ffffff");
+    bgGrad.addColorStop(1, "#dedede");
+    g.fillStyle = bgGrad;
+    g.fillRect(0, 0, size, size);
+
+    // Shoulders / minimalist turtleneck
+    g.fillStyle = "#161616";
+    g.beginPath();
+    g.moveTo(64, 512);
+    g.quadraticCurveTo(88, 398, 206, 372);
+    g.lineTo(306, 372);
+    g.quadraticCurveTo(424, 398, 448, 512);
+    g.closePath();
+    g.fill();
+
+    // Neck shadow
+    g.fillStyle = "#b8b8b8";
+    g.fillRect(216, 318, 80, 66);
+    g.fillStyle = "#7a7a7a";
+    g.beginPath();
+    g.ellipse(256, 326, 46, 22, 0, 0, Math.PI * 2);
+    g.fill();
+
+    // Hair mass (back & crown)
+    g.fillStyle = "#141414";
+    g.beginPath();
+    g.ellipse(256, 184, 118, 126, 0, 0, Math.PI * 2);
+    g.fill();
+
+    // Head base
+    const faceGrad = g.createRadialGradient(232, 198, 26, 256, 218, 118);
+    faceGrad.addColorStop(0, "#f5f5f5");
+    faceGrad.addColorStop(0.62, "#d8d8d8");
+    faceGrad.addColorStop(1, "#8d8d8d");
+    g.fillStyle = faceGrad;
+    g.beginPath();
+    g.moveTo(164, 194);
+    g.quadraticCurveTo(164, 304, 256, 336);
+    g.quadraticCurveTo(348, 304, 348, 194);
+    g.quadraticCurveTo(348, 116, 256, 112);
+    g.quadraticCurveTo(164, 116, 164, 194);
+    g.closePath();
+    g.fill();
+
+    // Ears
+    g.fillStyle = "#bdbdbd";
+    g.beginPath();
+    g.ellipse(158, 224, 14, 28, -0.1, 0, Math.PI * 2);
+    g.ellipse(354, 224, 14, 28, 0.1, 0, Math.PI * 2);
+    g.fill();
+
+    // Sculpted side hair sweep
+    g.fillStyle = "#111111";
+    g.beginPath();
+    g.moveTo(150, 200);
+    g.quadraticCurveTo(148, 86, 258, 72);
+    g.quadraticCurveTo(364, 82, 362, 202);
+    g.quadraticCurveTo(344, 142, 290, 126);
+    g.quadraticCurveTo(222, 110, 174, 152);
+    g.closePath();
+    g.fill();
+
+    // Eyebrows
+    g.fillStyle = "#191919";
+    g.beginPath();
+    g.moveTo(192, 198);
+    g.quadraticCurveTo(216, 184, 240, 194);
+    g.quadraticCurveTo(218, 196, 192, 206);
+    g.closePath();
+    g.fill();
+
+    g.beginPath();
+    g.moveTo(320, 198);
+    g.quadraticCurveTo(296, 184, 272, 194);
+    g.quadraticCurveTo(294, 196, 320, 206);
+    g.closePath();
+    g.fill();
+
+    // Eyes
+    [216, 296].forEach((ex) => {
+      g.fillStyle = "#ffffff";
+      g.beginPath();
+      g.ellipse(ex, 214, 18, 9.5, 0, 0, Math.PI * 2);
+      g.fill();
+
+      g.fillStyle = "#111111";
+      g.beginPath();
+      g.arc(ex, 214, 8.5, 0, Math.PI * 2);
+      g.fill();
+
+      g.fillStyle = "#ffffff";
+      g.beginPath();
+      g.arc(ex - 2.5, 211, 2.5, 0, Math.PI * 2);
+      g.fill();
+
+      g.strokeStyle = "#111111";
+      g.lineWidth = 4;
+      g.beginPath();
+      g.moveTo(ex - 19, 214);
+      g.quadraticCurveTo(ex, 201, ex + 19, 214);
+      g.stroke();
     });
 
-  const highlightMatch = (text, query) => {
-    const safeText = escapeHTML(text);
-    const trimmed = query.trim();
-    if (!trimmed) return safeText;
+    // Subtle right-side cheekbone shadow
+    const cheekGrad = g.createLinearGradient(256, 200, 348, 260);
+    cheekGrad.addColorStop(0, "rgba(0,0,0,0)");
+    cheekGrad.addColorStop(1, "rgba(0,0,0,0.34)");
+    g.fillStyle = cheekGrad;
+    g.beginPath();
+    g.moveTo(270, 196);
+    g.lineTo(348, 196);
+    g.quadraticCurveTo(346, 300, 256, 336);
+    g.closePath();
+    g.fill();
 
-    const escapedQuery = trimmed.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const regex = new RegExp(`(${escapedQuery})`, "ig");
-    return safeText.replace(regex, '<span class="option-match">$1</span>');
+    // Nose bridge & tip
+    g.strokeStyle = "#4d4d4d";
+    g.lineWidth = 5;
+    g.lineCap = "round";
+    g.beginPath();
+    g.moveTo(256, 206);
+    g.lineTo(258, 256);
+    g.stroke();
+
+    g.fillStyle = "#3a3a3a";
+    g.beginPath();
+    g.ellipse(244, 262, 6, 3.8, 0.25, 0, Math.PI * 2);
+    g.ellipse(268, 262, 6, 3.8, -0.25, 0, Math.PI * 2);
+    g.fill();
+
+    // Lips
+    g.fillStyle = "#4c4c4c";
+    g.beginPath();
+    g.moveTo(226, 288);
+    g.quadraticCurveTo(245, 278, 256, 284);
+    g.quadraticCurveTo(267, 278, 286, 288);
+    g.quadraticCurveTo(256, 294, 226, 288);
+    g.fill();
+
+    g.fillStyle = "#2b2b2b";
+    g.beginPath();
+    g.moveTo(228, 289);
+    g.quadraticCurveTo(256, 306, 284, 289);
+    g.quadraticCurveTo(256, 296, 228, 289);
+    g.fill();
+
+    // Crisp jawline contour
+    g.strokeStyle = "rgba(12, 12, 12, 0.72)";
+    g.lineWidth = 3.5;
+    g.beginPath();
+    g.moveTo(168, 228);
+    g.quadraticCurveTo(176, 308, 256, 336);
+    g.quadraticCurveTo(336, 308, 344, 228);
+    g.stroke();
+
+    return c;
   };
 
-  // --- Field Validation Helpers ---
-  const setFieldError = (input, message) => {
-    const group = input.closest(".form-group");
-    const errorEl = group ? group.querySelector(".error-message") : null;
-    if (!group || !errorEl) return;
-
-    if (message) {
-      group.classList.add("has-error");
-      errorEl.textContent = message;
-      input.setAttribute("aria-invalid", "true");
-    } else {
-      group.classList.remove("has-error");
-      errorEl.textContent = "";
-      input.removeAttribute("aria-invalid");
-    }
+  // --- QR Structural Zone Helpers ---
+  const isFinderZone = (r, c, n) => {
+    if (!state.showFinders) return false;
+    // 7x7 finder + 1-module white separator = 8x8 corner zones
+    if (r < 8 && c < 8) return true;
+    if (r < 8 && c >= n - 8) return true;
+    if (r >= n - 8 && c < 8) return true;
+    return false;
   };
 
-  const validateFullName = () => {
-    const val = fullNameInput.value.trim();
-    if (!val) return "Please enter your full name.";
-    if (val.length < 2) return "Full name must be at least 2 characters.";
-    return "";
+  const getFinderModule = (r, c, n) => {
+    const checkBox = (lr, lc) => {
+      if (lr < 0 || lr > 6 || lc < 0 || lc > 6) return 0; // white separator
+      if (lr === 0 || lr === 6 || lc === 0 || lc === 6) return 1;
+      if (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4) return 1;
+      return 0;
+    };
+    if (r < 8 && c < 8) return checkBox(r, c);
+    if (r < 8 && c >= n - 8) return checkBox(r, c - (n - 7));
+    if (r >= n - 8 && c < 8) return checkBox(r - (n - 7), c);
+    return null;
   };
 
-  const validatePhone = () => {
-    const val = phoneInput.value.trim();
-    if (!val) return "Please enter your 10-digit phone number.";
-    if (!/^[0-9]{10}$/.test(val)) {
-      return "Enter a valid 10-digit mobile number (digits 0–9 only).";
-    }
-    return "";
+  const isAlignmentZone = (r, c, n) => {
+    if (!state.showTiming || !state.showFinders || n < 37) return false;
+    const center = n - 7;
+    return r >= center - 2 && r <= center + 2 && c >= center - 2 && c <= center + 2;
   };
 
-  const validateEmail = () => {
-    const val = emailInput.value.trim();
-    if (!val) return "Please enter your email address.";
-    if (emailInput.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
-      return "Please enter a valid email address (e.g., name@domain.com).";
-    }
-    return "";
+  const getAlignmentModule = (r, c, n) => {
+    const center = n - 7;
+    const lr = r - (center - 2);
+    const lc = c - (center - 2);
+    if (lr === 0 || lr === 4 || lc === 0 || lc === 4) return 1;
+    if (lr === 2 && lc === 2) return 1;
+    return 0;
   };
 
-  const validateCollege = () => {
-    if (!selectedCollege) {
-      return collegeSearch.value.trim()
-        ? "Please select a matching college from the list, or choose \"Other (Not listed)\"."
-        : "Please select your college from the list.";
-    }
-    return "";
+  const isTimingZone = (r, c, n) => {
+    if (!state.showTiming || !state.showFinders) return false;
+    const onH = r === 6 && c >= 8 && c < n - 8;
+    const onV = c === 6 && r >= 8 && r < n - 8;
+    return onH || onV;
   };
 
-  const validateOtherCollege = () => {
-    if (selectedCollege !== OTHER_OPTION) return "";
-    const val = otherCollegeInput.value.trim();
-    if (!val) return "Please specify your college name.";
-    if (val.length < 3) return "College name must be at least 3 characters.";
-    return "";
-  };
+  const getTimingModule = (r, c) => ((r + c) % 2 === 0 ? 1 : 0);
 
-  const validateField = (input, force = false) => {
-    if (!force && !touched.has(input)) return true;
-    let message = "";
+  // --- Image Sampling, Auto-Levels, & Sobel Edge Detection ---
+  const sampleImageGrid = (img, n) => {
+    const sw = img.naturalWidth || img.width;
+    const sh = img.naturalHeight || img.height;
+    const side = Math.min(sw, sh);
+    // Slightly upward bias on portrait crops keeps eyes & hair well framed
+    const sx = (sw - side) / 2;
+    const sy = Math.max(0, (sh - side) * 0.35);
 
-    if (input === fullNameInput) message = validateFullName();
-    else if (input === phoneInput) message = validatePhone();
-    else if (input === emailInput) message = validateEmail();
-    else if (input === collegeSearch) {
-      message = validateCollege();
-      collegeSearch.setCustomValidity(message);
-    } else if (input === otherCollegeInput) {
-      message = validateOtherCollege();
-      otherCollegeInput.setCustomValidity(message);
-    }
+    // High-res buffer (2x) for sharper Sobel facial contour detection
+    const hi = n * 2;
+    const hiCanvas = document.createElement("canvas");
+    hiCanvas.width = hi;
+    hiCanvas.height = hi;
+    const hctx = hiCanvas.getContext("2d", { willReadFrequently: true });
+    hctx.fillStyle = "#ffffff";
+    hctx.fillRect(0, 0, hi, hi);
+    hctx.imageSmoothingEnabled = true;
+    hctx.imageSmoothingQuality = "high";
+    hctx.drawImage(img, sx, sy, side, side, 0, 0, hi, hi);
 
-    setFieldError(input, message);
-    return !message;
-  };
-
-  // --- Phone input: strip non-digits while typing ---
-  phoneInput.addEventListener("input", () => {
-    const cleaned = phoneInput.value.replace(/\D/g, "").slice(0, 10);
-    if (phoneInput.value !== cleaned) {
-      phoneInput.value = cleaned;
-    }
-    validateField(phoneInput);
-  });
-
-  [fullNameInput, emailInput, otherCollegeInput].forEach((input) => {
-    input.addEventListener("blur", () => {
-      touched.add(input);
-      validateField(input);
-    });
-    input.addEventListener("input", () => {
-      validateField(input);
-    });
-  });
-
-  phoneInput.addEventListener("blur", () => {
-    touched.add(phoneInput);
-    validateField(phoneInput);
-  });
-
-  // --- Searchable College Combobox ---
-  const CHECK_ICON_SVG =
-    '<svg class="option-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>';
-
-  const renderOptions = (query = "") => {
-    const normalized = query.trim().toLowerCase();
-
-    filteredOptions = ANNA_UNIVERSITY_COLLEGES.filter((college) =>
-      college.toLowerCase().includes(normalized)
-    );
-
-    const visibleItems = [...filteredOptions, OTHER_OPTION];
-    collegeListbox.innerHTML = "";
-
-    const total = filteredOptions.length;
-    collegeCount.textContent = normalized
-      ? `${total} matching college${total === 1 ? "" : "s"}`
-      : `${total} Anna University colleges (A–Z)`;
-
-    if (total === 0) {
-      const emptyItem = document.createElement("li");
-      emptyItem.className = "dropdown-empty";
-      emptyItem.setAttribute("role", "presentation");
-      emptyItem.textContent = `No college found matching "${query.trim()}"`;
-      collegeListbox.appendChild(emptyItem);
+    const hiData = hctx.getImageData(0, 0, hi, hi).data;
+    const hiGray = new Float32Array(hi * hi);
+    for (let i = 0; i < hi * hi; i++) {
+      const p = i * 4;
+      hiGray[i] =
+        (0.2126 * hiData[p] + 0.7152 * hiData[p + 1] + 0.0722 * hiData[p + 2]) / 255;
     }
 
-    visibleItems.forEach((college, index) => {
-      const li = document.createElement("li");
-      const isOther = college === OTHER_OPTION;
-      const isSelected = college === selectedCollege;
-
-      li.id = `college-option-${index}`;
-      li.setAttribute("role", "option");
-      li.className = "dropdown-option";
-      if (isOther) li.classList.add("is-other");
-      if (isSelected) li.classList.add("is-selected");
-      if (index === activeIndex) li.classList.add("is-active");
-      li.setAttribute("aria-selected", String(isSelected));
-      li.dataset.value = college;
-
-      const labelSpan = document.createElement("span");
-      labelSpan.innerHTML = isOther
-        ? escapeHTML(college)
-        : highlightMatch(college, query);
-      li.appendChild(labelSpan);
-
-      if (isSelected) {
-        li.insertAdjacentHTML("beforeend", CHECK_ICON_SVG);
+    // Downsample grayscale to n x n grid
+    const gray = new Float32Array(n * n);
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        const y = r * 2;
+        const x = c * 2;
+        const avg =
+          (hiGray[y * hi + x] +
+            hiGray[y * hi + x + 1] +
+            hiGray[(y + 1) * hi + x] +
+            hiGray[(y + 1) * hi + x + 1]) *
+          0.25;
+        gray[r * n + c] = avg;
       }
-
-      // Use mousedown so selection triggers before input blur closes the list
-      li.addEventListener("mousedown", (e) => {
-        e.preventDefault();
-        selectCollege(college);
-      });
-
-      collegeListbox.appendChild(li);
-    });
-  };
-
-  const openDropdown = () => {
-    if (isDropdownOpen) return;
-    isDropdownOpen = true;
-    combobox.classList.add("is-open");
-    collegeDropdown.hidden = false;
-    collegeSearch.setAttribute("aria-expanded", "true");
-
-    const query =
-      collegeSearch.value === selectedCollege ? "" : collegeSearch.value;
-    renderOptions(query);
-  };
-
-  const closeDropdown = () => {
-    if (!isDropdownOpen) return;
-    isDropdownOpen = false;
-    activeIndex = -1;
-    combobox.classList.remove("is-open");
-    collegeDropdown.hidden = true;
-    collegeSearch.setAttribute("aria-expanded", "false");
-    collegeSearch.removeAttribute("aria-activedescendant");
-  };
-
-  const updateActiveOption = (nextIndex) => {
-    const options = collegeListbox.querySelectorAll(".dropdown-option");
-    if (!options.length) return;
-
-    const clamped =
-      ((nextIndex % options.length) + options.length) % options.length;
-    options.forEach((opt) => opt.classList.remove("is-active"));
-
-    const activeEl = options[clamped];
-    activeEl.classList.add("is-active");
-    activeEl.scrollIntoView({ block: "nearest" });
-    collegeSearch.setAttribute("aria-activedescendant", activeEl.id);
-    activeIndex = clamped;
-  };
-
-  const selectCollege = (college) => {
-    selectedCollege = college;
-    collegeSearch.value = college;
-    collegeSearch.setCustomValidity("");
-    clearCollegeBtn.hidden = false;
-    touched.add(collegeSearch);
-    setFieldError(collegeSearch, "");
-
-    const isOther = college === OTHER_OPTION;
-    otherCollegeGroup.hidden = !isOther;
-    otherCollegeInput.required = isOther;
-
-    if (!isOther) {
-      otherCollegeInput.value = "";
-      otherCollegeInput.setCustomValidity("");
-      setFieldError(otherCollegeInput, "");
     }
 
-    closeDropdown();
-
-    if (isOther) {
-      setTimeout(() => otherCollegeInput.focus(), 40);
-    }
-  };
-
-  const clearCollege = () => {
-    selectedCollege = "";
-    collegeSearch.value = "";
-    clearCollegeBtn.hidden = true;
-    otherCollegeGroup.hidden = true;
-    otherCollegeInput.required = false;
-    otherCollegeInput.value = "";
-    otherCollegeInput.setCustomValidity("");
-    setFieldError(otherCollegeInput, "");
-    activeIndex = -1;
-    openDropdown();
-    renderOptions("");
-    collegeSearch.focus();
-  };
-
-  collegeSearch.addEventListener("focus", () => {
-    openDropdown();
-  });
-
-  collegeSearch.addEventListener("input", () => {
-    const val = collegeSearch.value;
-    if (selectedCollege && val !== selectedCollege) {
-      selectedCollege = "";
-      otherCollegeGroup.hidden = true;
-      otherCollegeInput.required = false;
-    }
-    clearCollegeBtn.hidden = val.length === 0;
-    activeIndex = -1;
-    if (!isDropdownOpen) openDropdown();
-    renderOptions(val);
-    validateField(collegeSearch);
-  });
-
-  collegeSearch.addEventListener("keydown", (e) => {
-    const options = collegeListbox.querySelectorAll(".dropdown-option");
-
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      if (!isDropdownOpen) {
-        openDropdown();
-      } else if (options.length) {
-        updateActiveOption(activeIndex + 1);
+    // Robust percentile auto-levels stretch (2%–98%)
+    if (state.autoLevels) {
+      const sorted = Float32Array.from(gray).sort();
+      const low = sorted[Math.floor(sorted.length * 0.02)];
+      const high = sorted[Math.floor(sorted.length * 0.98)];
+      const span = Math.max(0.08, high - low);
+      for (let i = 0; i < gray.length; i++) {
+        gray[i] = Math.min(1, Math.max(0, (gray[i] - low) / span));
       }
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      if (isDropdownOpen && options.length) {
-        updateActiveOption(activeIndex <= 0 ? options.length - 1 : activeIndex - 1);
-      }
-    } else if (e.key === "Enter" && isDropdownOpen) {
-      if (activeIndex >= 0 && options[activeIndex]) {
-        e.preventDefault();
-        selectCollege(options[activeIndex].dataset.value);
-      } else if (filteredOptions.length === 1) {
-        e.preventDefault();
-        selectCollege(filteredOptions[0]);
-      }
-    } else if (e.key === "Escape") {
-      closeDropdown();
-    }
-  });
-
-  collegeSearch.addEventListener("blur", () => {
-    touched.add(collegeSearch);
-    // Delay slightly so option mousedown completes before validation runs
-    setTimeout(() => {
-      if (!combobox.contains(document.activeElement)) {
-        closeDropdown();
-        validateField(collegeSearch);
-      }
-    }, 100);
-  });
-
-  toggleCollegeBtn.addEventListener("mousedown", (e) => {
-    e.preventDefault();
-    if (isDropdownOpen) {
-      closeDropdown();
-    } else {
-      collegeSearch.focus();
-      openDropdown();
-    }
-  });
-
-  clearCollegeBtn.addEventListener("click", clearCollege);
-
-  document.addEventListener("mousedown", (e) => {
-    if (!combobox.contains(e.target)) {
-      closeDropdown();
-    }
-  });
-
-  // --- Form Submission (No Backend) ---
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (isSubmitting) return;
-
-    const fieldsToCheck = [fullNameInput, phoneInput, emailInput, collegeSearch];
-    if (selectedCollege === OTHER_OPTION) {
-      fieldsToCheck.push(otherCollegeInput);
     }
 
-    let firstInvalid = null;
-    fieldsToCheck.forEach((field) => {
-      touched.add(field);
-      const isValid = validateField(field, true);
-      if (!isValid && !firstInvalid) {
-        firstInvalid = field;
-      }
-    });
+    // Sobel edge magnitude at high resolution, max-pooled to n x n
+    const edges = new Float32Array(n * n);
+    let maxEdge = 0.001;
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        let localMax = 0;
+        for (let dy = 0; dy < 2; dy++) {
+          for (let dx = 0; dx < 2; dx++) {
+            const y = Math.min(hi - 2, Math.max(1, r * 2 + dy));
+            const x = Math.min(hi - 2, Math.max(1, c * 2 + dx));
+            const tl = hiGray[(y - 1) * hi + (x - 1)];
+            const tc = hiGray[(y - 1) * hi + x];
+            const tr = hiGray[(y - 1) * hi + (x + 1)];
+            const ml = hiGray[y * hi + (x - 1)];
+            const mr = hiGray[y * hi + (x + 1)];
+            const bl = hiGray[(y + 1) * hi + (x - 1)];
+            const bc = hiGray[(y + 1) * hi + x];
+            const br = hiGray[(y + 1) * hi + (x + 1)];
 
-    // Also confirm native HTML5 constraint validation passes
-    if (firstInvalid || !form.checkValidity()) {
-      if (firstInvalid) {
-        firstInvalid.focus();
+            const gx = -tl + tr - 2 * ml + 2 * mr - bl + br;
+            const gy = -tl - 2 * tc - tr + bl + 2 * bc + br;
+            const mag = Math.hypot(gx, gy);
+            if (mag > localMax) localMax = mag;
+          }
+        }
+        edges[r * n + c] = localMax;
+        if (localMax > maxEdge) maxEdge = localMax;
+      }
+    }
+
+    // Normalize edge magnitudes cleanly
+    for (let i = 0; i < edges.length; i++) {
+      edges[i] = Math.min(1, edges[i] / Math.max(0.55, maxEdge * 0.85));
+    }
+
+    return { gray, edges };
+  };
+
+  // --- Compute QR Module Weights (0 = pure white, 1 = solid black) ---
+  const buildMatrix = (img) => {
+    const n = state.gridSize;
+    const { gray, edges } = sampleImageGrid(img, n);
+    const matrix = new Float32Array(n * n);
+    let activeModules = 0;
+
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        const idx = r * n + c;
+
+        // Structural QR patterns override image data cleanly
+        if (isFinderZone(r, c, n)) {
+          const val = getFinderModule(r, c, n);
+          matrix[idx] = val;
+          if (val > 0.5) activeModules++;
+          continue;
+        }
+        if (isAlignmentZone(r, c, n)) {
+          const val = getAlignmentModule(r, c, n);
+          matrix[idx] = val;
+          if (val > 0.5) activeModules++;
+          continue;
+        }
+        if (isTimingZone(r, c, n)) {
+          const val = getTimingModule(r, c);
+          matrix[idx] = val;
+          if (val > 0.5) activeModules++;
+          continue;
+        }
+
+        // Convert brightness -> ink darkness (0 white, 1 black)
+        let lum = gray[idx];
+        // Apply crisp contrast around midpoint 0.5
+        lum = (lum - 0.5) * state.contrast + 0.5 + state.threshold;
+        lum = Math.min(1, Math.max(0, lum));
+        let ink = 1 - lum;
+
+        // Seamlessly lock facial outlines into the square grid
+        const edge = edges[idx];
+        if (state.edgeStrength > 0 && edge > 0.16) {
+          ink = Math.min(1, ink + (edge - 0.16) * state.edgeStrength * 0.92);
+        }
+
+        if (state.style === "binary") {
+          // Ordered 4x4 Bayer dithering keeps the crisp QR geometric matrix feel
+          const bayer = (BAYER_4X4[r & 3][c & 3] + 0.5) / 16 - 0.5;
+          const thresholded = ink + bayer * state.ditherAmount > 0.5 ? 1 : 0;
+          matrix[idx] = thresholded;
+          if (thresholded) activeModules++;
+        } else {
+          // Subtle quantized tonal steps for sharp digital vector look
+          const ditherBias =
+            state.ditherAmount > 0
+              ? ((BAYER_4X4[r & 3][c & 3] + 0.5) / 16 - 0.5) * state.ditherAmount * 0.18
+              : 0;
+          const quantized = Math.min(1, Math.max(0, ink + ditherBias));
+          // Keep clean white highlights free of stray specks
+          const finalWeight = quantized < 0.08 ? 0 : quantized;
+          matrix[idx] = finalWeight;
+          if (finalWeight > 0) activeModules++;
+        }
+      }
+    }
+
+    return { n, matrix, activeModules };
+  };
+
+  // --- Draw Matrix on Canvas & Construct Exact Vector SVG ---
+  const render = () => {
+    if (!sourceImage) return;
+    const { n, matrix, activeModules } = buildMatrix(sourceImage);
+    const total = n + QUIET_ZONE * 2;
+
+    const fg = state.invertColors ? "#FFFFFF" : "#000000";
+    const bg = state.invertColors ? "#000000" : "#FFFFFF";
+
+    // Crisp integer pixel sizing on preview canvas
+    const targetPx = 1024;
+    const cellPx = Math.floor(targetPx / total);
+    const canvasSize = cellPx * total;
+    outputCanvas.width = canvasSize;
+    outputCanvas.height = canvasSize;
+
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, canvasSize, canvasSize);
+    ctx.fillStyle = fg;
+
+    const svgShapes = [];
+
+    for (let r = 0; r < n; r++) {
+      const yCell = r + QUIET_ZONE;
+
+      if (state.style === "binary") {
+        // Run-length merge horizontal solid modules for compact, ultra-sharp SVG
+        let runStart = -1;
+        for (let c = 0; c <= n; c++) {
+          const on = c < n && matrix[r * n + c] > 0.5;
+          if (on && runStart === -1) {
+            runStart = c;
+          } else if (!on && runStart !== -1) {
+            const w = c - runStart;
+            const xCell = runStart + QUIET_ZONE;
+            ctx.fillRect(xCell * cellPx, yCell * cellPx, w * cellPx, cellPx);
+            svgShapes.push(`<rect x="${xCell}" y="${yCell}" width="${w}" height="1"/>`);
+            runStart = -1;
+          }
+        }
       } else {
-        form.reportValidity();
+        for (let c = 0; c < n; c++) {
+          const weight = matrix[r * n + c];
+          if (weight <= 0) continue;
+
+          const xCell = c + QUIET_ZONE;
+          const structural =
+            isFinderZone(r, c, n) || isAlignmentZone(r, c, n) || isTimingZone(r, c, n);
+
+          if (structural) {
+            // Keep finder, alignment & timing marks razor-sharp solid squares
+            ctx.fillRect(xCell * cellPx, yCell * cellPx, cellPx, cellPx);
+            svgShapes.push(`<rect x="${xCell}" y="${yCell}" width="1" height="1"/>`);
+            continue;
+          }
+
+          if (state.style === "halftone") {
+            const scale = Math.min(1, Math.max(0.24, Math.sqrt(weight) * 0.96));
+            const size = scale * cellPx;
+            const offset = (cellPx - size) / 2;
+            ctx.fillRect(xCell * cellPx + offset, yCell * cellPx + offset, size, size);
+
+            const s = scale.toFixed(3);
+            const o = ((1 - scale) / 2).toFixed(3);
+            svgShapes.push(
+              `<rect x="${(xCell + Number(o)).toFixed(3)}" y="${(yCell + Number(o)).toFixed(3)}" width="${s}" height="${s}"/>`
+            );
+          } else {
+            // Crisp circular dot matrix (area-proportional radius)
+            const radiusRatio = Math.min(0.49, Math.max(0.11, Math.sqrt(weight) * 0.49));
+            const cx = (xCell + 0.5) * cellPx;
+            const cy = (yCell + 0.5) * cellPx;
+            ctx.beginPath();
+            ctx.arc(cx, cy, radiusRatio * cellPx, 0, Math.PI * 2);
+            ctx.fill();
+
+            svgShapes.push(
+              `<circle cx="${(xCell + 0.5).toFixed(2)}" cy="${(yCell + 0.5).toFixed(2)}" r="${radiusRatio.toFixed(3)}"/>`
+            );
+          }
+        }
       }
-      return;
     }
 
-    // Valid submission: show subtle confirmation toast, then cleanly reload
-    isSubmitting = true;
-    submitBtn.disabled = true;
-    submitBtn.querySelector(".btn-label").textContent = "Registered";
-    toast.classList.add("is-visible");
+    const shapeAttr = state.style === "dots" ? "" : ' shape-rendering="crispEdges"';
+    currentSVG = [
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="1600" height="1600"${shapeAttr}>`,
+      `<rect width="${total}" height="${total}" fill="${bg}"/>`,
+      `<g fill="${fg}">`,
+      svgShapes.join(""),
+      `</g></svg>`,
+    ].join("");
 
-    window.setTimeout(() => {
-      form.reset();
-      window.location.reload();
-    }, RELOAD_DELAY_MS);
-  });
+    // Update metadata strip
+    sourceLabel.textContent = sourceName;
+    matrixLabel.textContent = `${n} × ${n}`;
+    moduleCountLabel.textContent = activeModules.toLocaleString();
+    modeLabel.textContent = MODE_LABELS[state.style];
+  };
 
-  // Ensure a completely clean form state on initial load / browser back-forward restore
-  const resetFormState = () => {
-    form.reset();
-    selectedCollege = "";
-    activeIndex = -1;
-    clearCollegeBtn.hidden = true;
-    otherCollegeGroup.hidden = true;
-    otherCollegeInput.required = false;
-    collegeSearch.setCustomValidity("");
-    closeDropdown();
-    collegeDropdown.hidden = true;
-    collegeSearch.setAttribute("aria-expanded", "false");
-    document.querySelectorAll(".form-group.has-error").forEach((group) => {
-      group.classList.remove("has-error");
+  const scheduleRender = () => {
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(() => {
+      rafId = null;
+      render();
     });
   };
 
-  resetFormState();
-  window.addEventListener("pageshow", (event) => {
-    if (event.persisted) resetFormState();
+  // --- Sync UI controls with state ---
+  const syncOutputs = () => {
+    gridSizeOut.textContent = String(state.gridSize);
+    contrastOut.textContent = Number(state.contrast).toFixed(2);
+    thresholdOut.textContent = Number(state.threshold).toFixed(2);
+    edgeStrengthOut.textContent = Number(state.edgeStrength).toFixed(2);
+    ditherAmountOut.textContent = Number(state.ditherAmount).toFixed(2);
+  };
+
+  const applyDefaults = () => {
+    Object.assign(state, DEFAULTS);
+    gridSizeInput.value = DEFAULTS.gridSize;
+    contrastInput.value = DEFAULTS.contrast;
+    thresholdInput.value = DEFAULTS.threshold;
+    edgeStrengthInput.value = DEFAULTS.edgeStrength;
+    ditherAmountInput.value = DEFAULTS.ditherAmount;
+    showFindersInput.checked = DEFAULTS.showFinders;
+    showTimingInput.checked = DEFAULTS.showTiming;
+    autoLevelsInput.checked = DEFAULTS.autoLevels;
+    invertColorsInput.checked = DEFAULTS.invertColors;
+    styleButtons.forEach((btn) => {
+      const active = btn.dataset.style === DEFAULTS.style;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-checked", String(active));
+    });
+    syncOutputs();
+    scheduleRender();
+  };
+
+  // --- File Loading ---
+  const loadPhotoFile = (file) => {
+    if (!file || !file.type.startsWith("image/")) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        sourceImage = img;
+        sourceName = file.name.length > 20 ? `${file.name.slice(0, 17)}…` : file.name;
+        scheduleRender();
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  // --- Event Listeners ---
+  uploadBtn.addEventListener("click", () => photoInput.click());
+  dropzone.addEventListener("click", () => photoInput.click());
+
+  photoInput.addEventListener("change", () => {
+    const file = photoInput.files && photoInput.files[0];
+    if (file) loadPhotoFile(file);
+    photoInput.value = "";
   });
+
+  ["dragenter", "dragover"].forEach((evt) => {
+    dropzone.addEventListener(evt, (e) => {
+      e.preventDefault();
+      dropzone.classList.add("is-dragging");
+    });
+  });
+
+  ["dragleave", "drop"].forEach((evt) => {
+    dropzone.addEventListener(evt, (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("is-dragging");
+    });
+  });
+
+  dropzone.addEventListener("drop", (e) => {
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file) loadPhotoFile(file);
+  });
+
+  useSampleBtn.addEventListener("click", () => {
+    sourceImage = createSamplePortrait();
+    sourceName = "Sample Portrait";
+    scheduleRender();
+  });
+
+  resetControlsBtn.addEventListener("click", applyDefaults);
+
+  styleButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.style = btn.dataset.style;
+      styleButtons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-checked", String(active));
+      });
+      scheduleRender();
+    });
+  });
+
+  const bindRange = (input, key, parse = parseFloat) => {
+    input.addEventListener("input", () => {
+      state[key] = parse(input.value);
+      syncOutputs();
+      scheduleRender();
+    });
+  };
+
+  bindRange(gridSizeInput, "gridSize", (v) => parseInt(v, 10));
+  bindRange(contrastInput, "contrast");
+  bindRange(thresholdInput, "threshold");
+  bindRange(edgeStrengthInput, "edgeStrength");
+  bindRange(ditherAmountInput, "ditherAmount");
+
+  const bindCheck = (input, key) => {
+    input.addEventListener("change", () => {
+      state[key] = input.checked;
+      scheduleRender();
+    });
+  };
+
+  bindCheck(showFindersInput, "showFinders");
+  bindCheck(showTimingInput, "showTiming");
+  bindCheck(autoLevelsInput, "autoLevels");
+  bindCheck(invertColorsInput, "invertColors");
+
+  // --- Vector SVG & High-Res PNG Downloads ---
+  const triggerDownload = (url, filename) => {
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
+
+  downloadSvgBtn.addEventListener("click", () => {
+    if (!currentSVG) return;
+    const blob = new Blob([currentSVG], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    triggerDownload(url, `matrix-portrait-${state.style}-${state.gridSize}.svg`);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  downloadPngBtn.addEventListener("click", () => {
+    const url = outputCanvas.toDataURL("image/png");
+    triggerDownload(url, `matrix-portrait-${state.style}-${state.gridSize}.png`);
+  });
+
+  // Initial render with crisp built-in sample portrait
+  sourceImage = createSamplePortrait();
+  syncOutputs();
+  render();
 });

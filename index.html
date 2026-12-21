@@ -3,250 +3,224 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Student Registration — Anna University</title>
-  <meta name="description" content="Register with your details and affiliated Anna University college." />
+  <title>Matrix Studio — QR Code Portrait Generator</title>
+  <meta
+    name="description"
+    content="Transform any photo into an artistic, high-contrast black and white QR code style graphic with sharp vector edges and SVG export."
+  />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Decorative soft mesh gradient background -->
-  <div class="bg-mesh" aria-hidden="true">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-  </div>
-
-  <!-- Toast confirmation banner -->
-  <div
-    id="toast"
-    class="toast"
-    role="status"
-    aria-live="polite"
-    aria-atomic="true"
-  >
-    <span class="toast-icon" aria-hidden="true">
-      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4.5 10.5l3.5 3.5 7.5-8" />
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm1 1h2v2H5V5zm9-3h8v8h-8V2zm2 2v4h4V4h-4zm1 1h2v2h-2V5zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm1 1h2v2H5v-2zm9-3h3v3h-3v-3zm5 0h3v3h-3v-3zm-2 3h2v2h-2v-2zm-3 2h3v3h-3v-3zm5 0h3v3h-3v-3z" />
       </svg>
-    </span>
-    <span class="toast-message">Registration complete! Refreshing page…</span>
-    <span class="toast-progress" aria-hidden="true"></span>
-  </div>
+      <div class="brand-text">
+        <span class="brand-name">MATRIX STUDIO</span>
+        <span class="brand-tag">QR Vector Portrait</span>
+      </div>
+    </div>
 
-  <main class="page-wrapper">
-    <section class="card" aria-labelledby="form-heading">
-      <header class="card-header">
-        <div class="brand-badge">
-          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M22 10L12 5 2 10l10 5 10-5z" />
-            <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5" />
-            <path d="M22 10v6" />
-          </svg>
-          <span>Anna University Portal</span>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-ghost" id="downloadSvgBtn">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+          <path d="M10 3v10m0 0-4-4m4 4 4-4M3 16h14" />
+        </svg>
+        <span>Export SVG</span>
+      </button>
+      <button type="button" class="btn btn-primary" id="downloadPngBtn">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+          <path d="M10 3v10m0 0-4-4m4 4 4-4M3 16h14" />
+        </svg>
+        <span>Export PNG</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left / Primary Artboard -->
+    <section class="stage" aria-label="Generated QR Graphic Preview">
+      <div class="artboard-frame" id="dropzone">
+        <canvas
+          id="outputCanvas"
+          width="1024"
+          height="1024"
+          aria-label="High-contrast black and white QR style portrait graphic"
+        ></canvas>
+
+        <!-- Hidden file input -->
+        <input
+          type="file"
+          id="photoInput"
+          accept="image/*"
+          aria-label="Upload photo"
+          hidden
+        />
+
+        <!-- Drag overlay -->
+        <div class="drag-overlay" id="dragOverlay" aria-hidden="true">
+          <span>Drop photo to transform</span>
         </div>
-        <h1 id="form-heading">Create your registration</h1>
-        <p class="subtitle">
-          Enter your details below and choose your affiliated college to register.
-        </p>
-      </header>
+      </div>
 
-      <form id="registration-form" autocomplete="off" novalidate>
-        <!-- Full Name -->
-        <div class="form-group">
-          <label for="fullName">
-            Full Name <span class="required-mark" aria-hidden="true">*</span>
-          </label>
-          <div class="input-wrapper">
-            <span class="input-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="8" r="4" />
-                <path d="M5 20a7 7 0 0 1 14 0" />
-              </svg>
-            </span>
-            <input
-              type="text"
-              id="fullName"
-              name="fullName"
-              placeholder="Enter your full name"
-              required
-              minlength="2"
-              maxlength="100"
-              autocomplete="off"
-              aria-describedby="fullName-error"
-            />
-          </div>
-          <p class="error-message" id="fullName-error" role="alert"></p>
+      <div class="stage-meta">
+        <div class="meta-item">
+          <span class="meta-label">SOURCE</span>
+          <span class="meta-value" id="sourceLabel">Sample Portrait</span>
         </div>
-
-        <!-- Phone Number -->
-        <div class="form-group">
-          <label for="phone">
-            Phone Number <span class="required-mark" aria-hidden="true">*</span>
-          </label>
-          <div class="input-wrapper">
-            <span class="input-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-              </svg>
-            </span>
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              placeholder="Enter 10-digit mobile number"
-              pattern="[0-9]{10}"
-              inputmode="numeric"
-              maxlength="10"
-              required
-              autocomplete="off"
-              aria-describedby="phone-hint phone-error"
-            />
-          </div>
-          <p class="field-hint" id="phone-hint">10 digits only, without country code or spaces.</p>
-          <p class="error-message" id="phone-error" role="alert"></p>
+        <div class="meta-item">
+          <span class="meta-label">MATRIX</span>
+          <span class="meta-value" id="matrixLabel">57 × 57</span>
         </div>
-
-        <!-- Email Address -->
-        <div class="form-group">
-          <label for="email">
-            Email Address <span class="required-mark" aria-hidden="true">*</span>
-          </label>
-          <div class="input-wrapper">
-            <span class="input-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="4" width="20" height="16" rx="2" />
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-              </svg>
-            </span>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              placeholder="you@example.com"
-              required
-              autocomplete="off"
-              aria-describedby="email-error"
-            />
-          </div>
-          <p class="error-message" id="email-error" role="alert"></p>
+        <div class="meta-item">
+          <span class="meta-label">MODULES</span>
+          <span class="meta-value" id="moduleCountLabel">—</span>
         </div>
-
-        <!-- Searchable College Dropdown -->
-        <div class="form-group">
-          <label for="collegeSearch">
-            College <span class="required-mark" aria-hidden="true">*</span>
-          </label>
-          <div class="combobox" id="collegeCombobox">
-            <div class="input-wrapper">
-              <span class="input-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 21h18" />
-                  <path d="M5 21V7l7-4 7 4v14" />
-                  <path d="M9 21v-4h6v4" />
-                  <path d="M9 9h.01" />
-                  <path d="M15 9h.01" />
-                  <path d="M9 13h.01" />
-                  <path d="M15 13h.01" />
-                </svg>
-              </span>
-              <input
-                type="text"
-                id="collegeSearch"
-                name="college"
-                placeholder="Search or select your college"
-                required
-                role="combobox"
-                aria-autocomplete="list"
-                aria-expanded="false"
-                aria-controls="collegeListbox"
-                aria-haspopup="listbox"
-                aria-describedby="college-hint college-error"
-                autocomplete="off"
-              />
-              <button
-                type="button"
-                id="clearCollegeBtn"
-                class="icon-action clear-btn"
-                aria-label="Clear selected college"
-                hidden
-              >
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                  <path d="M6 6l8 8M14 6l-8 8" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                id="toggleCollegeBtn"
-                class="icon-action chevron-btn"
-                aria-label="Toggle college list"
-                tabindex="-1"
-              >
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m5 7.5 5 5 5-5" />
-                </svg>
-              </button>
-            </div>
-
-            <div class="dropdown-panel" id="collegeDropdown" hidden>
-              <div class="dropdown-meta" id="collegeCount"></div>
-              <ul
-                id="collegeListbox"
-                class="dropdown-list"
-                role="listbox"
-                aria-label="Anna University affiliated colleges"
-              ></ul>
-            </div>
-          </div>
-          <p class="field-hint" id="college-hint">
-            Can't find your college? Select <strong>Other (Not listed)</strong> at the bottom of the list.
-          </p>
-          <p class="error-message" id="college-error" role="alert"></p>
+        <div class="meta-item">
+          <span class="meta-label">MODE</span>
+          <span class="meta-value" id="modeLabel">Binary QR</span>
         </div>
-
-        <!-- Conditional Custom College Name when "Other" is selected -->
-        <div class="form-group other-college-group" id="otherCollegeGroup" hidden>
-          <label for="otherCollege">
-            Specify College Name <span class="required-mark" aria-hidden="true">*</span>
-          </label>
-          <div class="input-wrapper">
-            <span class="input-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 20h9" />
-                <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
-              </svg>
-            </span>
-            <input
-              type="text"
-              id="otherCollege"
-              name="otherCollege"
-              placeholder="Enter your college name and city"
-              minlength="3"
-              maxlength="150"
-              autocomplete="off"
-              aria-describedby="otherCollege-error"
-            />
-          </div>
-          <p class="error-message" id="otherCollege-error" role="alert"></p>
-        </div>
-
-        <button type="submit" class="submit-btn" id="submitBtn">
-          <span class="btn-label">Register</span>
-          <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 10h12" />
-            <path d="m11 5 5 5-5 5" />
-          </svg>
-        </button>
-      </form>
-
-      <footer class="card-footer">
-        <p>All fields marked <span class="required-mark">*</span> are required. Client-side demo only.</p>
-      </footer>
+      </div>
     </section>
+
+    <!-- Right Control Rail -->
+    <aside class="controls" aria-label="Graphic Controls">
+      <!-- Upload Section -->
+      <div class="panel-section">
+        <h2 class="section-title">01 / Source Photo</h2>
+        <div class="upload-row">
+          <button type="button" class="btn btn-primary btn-block" id="uploadBtn">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+              <path d="M10 13V3m0 0-4 4m4-4 4 4M3 16h14" />
+            </svg>
+            <span>Upload Photo</span>
+          </button>
+        </div>
+        <p class="hint">
+          Drag &amp; drop any JPG, PNG, or WebP onto the canvas. All processing happens locally in your browser — nothing is uploaded.
+        </p>
+        <div class="sample-row">
+          <button type="button" class="link-btn" id="useSampleBtn">Reset to sample</button>
+          <span class="sep" aria-hidden="true">·</span>
+          <button type="button" class="link-btn" id="resetControlsBtn">Reset sliders</button>
+        </div>
+      </div>
+
+      <!-- Style Selector -->
+      <div class="panel-section">
+        <h2 class="section-title">02 / Matrix Style</h2>
+        <div class="segmented" role="radiogroup" aria-label="Pattern style">
+          <button
+            type="button"
+            class="seg-btn is-active"
+            role="radio"
+            aria-checked="true"
+            data-style="binary"
+          >
+            QR Grid
+          </button>
+          <button
+            type="button"
+            class="seg-btn"
+            role="radio"
+            aria-checked="false"
+            data-style="halftone"
+          >
+            Square Matrix
+          </button>
+          <button
+            type="button"
+            class="seg-btn"
+            role="radio"
+            aria-checked="false"
+            data-style="dots"
+          >
+            Dot Matrix
+          </button>
+        </div>
+      </div>
+
+      <!-- Precision Sliders -->
+      <div class="panel-section">
+        <h2 class="section-title">03 / Parameters</h2>
+
+        <div class="control-group">
+          <div class="control-head">
+            <label for="gridSize">Grid Resolution</label>
+            <output id="gridSizeOut" for="gridSize">57</output>
+          </div>
+          <input type="range" id="gridSize" min="29" max="97" step="4" value="57" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-head">
+            <label for="contrast">Contrast</label>
+            <output id="contrastOut" for="contrast">1.45</output>
+          </div>
+          <input type="range" id="contrast" min="0.8" max="2.6" step="0.05" value="1.45" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-head">
+            <label for="threshold">Ink Balance</label>
+            <output id="thresholdOut" for="threshold">0</output>
+          </div>
+          <input type="range" id="threshold" min="-0.35" max="0.35" step="0.01" value="0" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-head">
+            <label for="edgeStrength">Facial Outline</label>
+            <output id="edgeStrengthOut" for="edgeStrength">0.65</output>
+          </div>
+          <input type="range" id="edgeStrength" min="0" max="1.6" step="0.05" value="0.65" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-head">
+            <label for="ditherAmount">Dither Texture</label>
+            <output id="ditherAmountOut" for="ditherAmount">0.45</output>
+          </div>
+          <input type="range" id="ditherAmount" min="0" max="1" step="0.05" value="0.45" />
+        </div>
+      </div>
+
+      <!-- QR Structural Toggles -->
+      <div class="panel-section">
+        <h2 class="section-title">04 / QR Structure</h2>
+
+        <label class="toggle-row">
+          <span>Corner Finder Patterns</span>
+          <input type="checkbox" id="showFinders" checked />
+          <span class="toggle-ui" aria-hidden="true"></span>
+        </label>
+
+        <label class="toggle-row">
+          <span>Alignment &amp; Timing Marks</span>
+          <input type="checkbox" id="showTiming" checked />
+          <span class="toggle-ui" aria-hidden="true"></span>
+        </label>
+
+        <label class="toggle-row">
+          <span>Auto-Levels Stretch</span>
+          <input type="checkbox" id="autoLevels" checked />
+          <span class="toggle-ui" aria-hidden="true"></span>
+        </label>
+
+        <label class="toggle-row">
+          <span>Invert Black / White</span>
+          <input type="checkbox" id="invertColors" />
+          <span class="toggle-ui" aria-hidden="true"></span>
+        </label>
+      </div>
+    </aside>
   </main>
 
   <script src="script.js"></script>
